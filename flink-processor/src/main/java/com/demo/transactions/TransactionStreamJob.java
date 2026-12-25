@@ -28,15 +28,20 @@ public class TransactionStreamJob {
                 .setValueOnlyDeserializer(new SimpleStringSchema())
                 .build();
 
-        DataStream<String> transactions = env.fromSource(
+        DataStream<String> rawTransactions = env.fromSource(
                 kafkaSource,
                 WatermarkStrategy.noWatermarks(),
                 "Payment Transactions Kafka Source"
         );
 
+        DataStream<TransactionEvent> transactions = rawTransactions
+                .map(new TransactionJsonDeserializer())
+                .returns(TransactionEvent.class)
+                .name("Transaction JSON Deserialization");
+
         transactions
-        	.print()
-        	.name("Console Output");
+                .print()
+                .name("Transaction Event Output");
 
         env.execute("Payment Transaction Stream Processor");
     }
