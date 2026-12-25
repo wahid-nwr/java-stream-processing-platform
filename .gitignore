@@ -1,0 +1,66 @@
+# Maven / Java
+target/
+*.class
+*.jar
+*.war
+*.ear
+hs_err_pid*
+replay_pid*
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+secrets/
+credentials/
+
+# Logs
+*.log
+logs/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.project
+.classpath
+.settings/
+
+# Operating system
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+*.swp
+*.swo
+*~
+
+# Test reports
+surefire-reports/
+failsafe-reports/
+
+# Local database / infrastructure data
+postgres_data/
+kafka_data/
+data/
+
+# Python / Airflow
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+airflow/logs/
+airflow/plugins/__pycache__/
+
+# Local development configuration
+application-local.yml
+application-local.properties
