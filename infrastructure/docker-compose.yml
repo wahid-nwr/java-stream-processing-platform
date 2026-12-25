@@ -55,7 +55,36 @@ services:
 
     mem_limit: 512m
     restart: unless-stopped
+  
+  jobmanager:
+    image: flink:2.3.1-java17
+    container_name: demo-flink-jobmanager
+    hostname: jobmanager
+    ports:
+      - "8081:8081"
+    command: jobmanager
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: jobmanager
+        jobmanager.memory.process.size: 768m
+        parallelism.default: 2
+    mem_limit: 1g
+    restart: unless-stopped
 
+  taskmanager:
+    image: flink:2.3.1-java17
+    container_name: demo-flink-taskmanager
+    hostname: taskmanager
+    depends_on:
+      - jobmanager
+    command: taskmanager
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: jobmanager
+        taskmanager.numberOfTaskSlots: 2
+        taskmanager.memory.process.size: 1024m
+    mem_limit: 1280m
+    restart: unless-stopped
 volumes:
   kafka_data:
   postgres_data:
