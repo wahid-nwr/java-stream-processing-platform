@@ -85,6 +85,26 @@ services:
         taskmanager.memory.process.size: 1024m
     mem_limit: 1280m
     restart: unless-stopped
+
+  airflow:
+    image: apache/airflow:3.4.1
+    container_name: demo-airflow
+    hostname: airflow
+    command: standalone
+    ports:
+      - "8080:8080"
+    environment:
+      AIRFLOW__CORE__EXECUTOR: LocalExecutor
+      AIRFLOW__CORE__LOAD_EXAMPLES: "false"
+      AIRFLOW__CORE__PARALLELISM: "2"
+      AIRFLOW__CORE__DAGS_ARE_PAUSED_AT_CREATION: "true"
+    volumes:
+      - airflow_data:/opt/airflow
+      - ../airflow/dags:/opt/airflow/dags:ro
+    mem_limit: 1536m
+    restart: unless-stopped
+
 volumes:
   kafka_data:
   postgres_data:
+  airflow_data:

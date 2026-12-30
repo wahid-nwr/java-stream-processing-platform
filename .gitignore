@@ -59,6 +59,7 @@ __pycache__/
 .venv/
 venv/
 airflow/logs/
+airflow/config/
 airflow/plugins/__pycache__/
 
 # Local development configuration
